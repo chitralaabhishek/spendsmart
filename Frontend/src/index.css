@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;width:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px}
+button{cursor:pointer;font-family:inherit;transition:opacity 0.15s}
+button:hover{opacity:0.88}
+input,select{font-family:inherit}
+input:focus,select:focus{outline:2px solid #6366F1}
