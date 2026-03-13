@@ -19,15 +19,3 @@ export const today = () => new Date().toISOString().slice(0,10);
 export const fmt   = (n) => "₹" + Number(n||0).toLocaleString("en-IN");
 export const fmtS  = (n) => n>=1000 ? "₹"+(n/1000).toFixed(1)+"k" : "₹"+n;
 export const TT    = { background:"#1e1b2e", border:"1px solid rgba(139,92,246,.3)", borderRadius:10, fontFamily:"'Inter'", color:"#e2e8f0" };
-```
-
----
-
-## Step 3 — Create `.gitignore`
-
-In your **project root** `student-budget-planner/`, create a file called `.gitignore`:
-```
-# Environment files - NEVER commit these
-Frontend/.env
-Backend/.env
-node_modules/
