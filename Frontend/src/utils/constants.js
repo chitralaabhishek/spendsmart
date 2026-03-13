@@ -12,7 +12,7 @@ export const CATS = [
   { name:"Entertainment", emoji:"🎮", color:"#ec4899", bg:"rgba(236,72,153,.15)"  },
   { name:"Medical",       emoji:"💊", color:"#10b981", bg:"rgba(16,185,129,.15)"  },
   { name:"Shopping",      emoji:"🛍", color:"#f59e0b", bg:"rgba(245,158,11,.15)"  },
-  { name:"Others",        emoji:"📦", color:"#6366f1", bg:"rgba(99,102,241,.15)"  },
+  { name:"Others",        emoji:"📦", color:"#6366f1", bg:"rgba(99,102,241,.15)" },
 ];
 
 export const today = () => new Date().toISOString().slice(0,10);
