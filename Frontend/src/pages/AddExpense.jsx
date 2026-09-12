@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useApp } from "../context/AppContext";
-import { CATS, fmt, today, AI_KEY } from "../utils/constants";
+import { CATS, fmt, today } from "../utils/constants";
+
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_KEY;
 import { Card, Lbl } from "../components/UI";
 
 // ── AI Auto Category Detection ───────────────────────────────────────────────
@@ -9,9 +11,12 @@ async function detectCategory(note) {
   try {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI_KEY },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + GROQ_API_KEY
+      },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [{ role: "user", content: `You are a expense category classifier. Given this expense note, return ONLY one word from this exact list: Food, Transport, Books, Entertainment, Medical, Shopping, Others.
 
 Note: "${note}"
@@ -42,9 +47,12 @@ async function parseVoiceExpense(transcript) {
   try {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI_KEY },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + GROQ_API_KEY
+      },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [{ role: "user", content: `Extract expense details from this voice input and return ONLY valid JSON, no markdown:
 {"amount": <number>, "category": "<Food|Transport|Books|Entertainment|Medical|Shopping|Others>", "note": "<short description>", "mode": "<UPI|Cash|Card>"}
 

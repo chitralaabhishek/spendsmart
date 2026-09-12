@@ -7,6 +7,7 @@ import AddExpense   from "./pages/AddExpense";
 import History      from "./pages/History";
 import Savings      from "./pages/Savings";
 import Reports      from "./pages/Reports";
+import Import       from "./pages/Import";
 import Login        from "./pages/Login";
 import { fmt, api } from "./utils/constants";
 
@@ -123,7 +124,7 @@ function Inner({ user, onLogout }) {
       {/* Nav */}
       <nav style={{position:"relative",zIndex:10,padding:"0 32px",borderBottom:"1px solid rgba(139,92,246,.1)",background:"rgba(15,12,26,.7)",backdropFilter:"blur(12px)"}}>
         <div style={{maxWidth:1200,margin:"0 auto",display:"flex",gap:2,overflowX:"auto"}}>
-          {[["dashboard","📊","Dashboard"],["add","➕","Add Expense"],["history","📋","History"],["savings","🎯","Savings"],["reports","📈","Reports"]].map(([id,ic,lb])=>(
+          {[["dashboard","📊","Dashboard"],["add","➕","Add Expense"],["import","📂","Import"],["history","📋","History"],["savings","🎯","Savings"],["reports","📈","Reports"]].map(([id,ic,lb])=>(
             <button key={id} className="nav-btn" onClick={()=>handleTabChange(id)}
               style={{padding:"13px 18px",border:"none",cursor:"pointer",fontFamily:"'Inter'",fontWeight:700,fontSize:12,whiteSpace:"nowrap",background:"transparent",color:tab===id?"#a78bfa":"#4a3f7a",borderBottom:tab===id?"2px solid #8b5cf6":"2px solid transparent",transition:"all .2s"}}>
               {ic} {lb}
@@ -138,6 +139,7 @@ function Inner({ user, onLogout }) {
         {tab === "history"   && <History />}
         {tab === "savings"   && <Savings />}
         {tab === "reports"   && <Reports />}
+        {tab === "import"    && <Import />}
       </main>
 
       <FloatingAI exps={exps} budget={budget} sav={sav} />

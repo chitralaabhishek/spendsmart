@@ -1,7 +1,6 @@
 import axios from "axios";
 
 export const BACKEND = import.meta.env.VITE_BACKEND || "http://localhost:5000/api";
-export const AI_KEY  = import.meta.env.VITE_GROQ_KEY || "";
 
 export const api = axios.create({ baseURL: BACKEND });
 

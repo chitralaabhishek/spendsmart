@@ -2,7 +2,9 @@ import { useState } from "react";
 import { CATS, fmt } from "../utils/constants";
 import { Card } from "./UI";
 
-function WeeklyReport({ exps, budget, spent, AI_KEY }) {
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_KEY;
+
+function WeeklyReport({ exps, budget, spent }) {
   const [report,   setReport]   = useState(null);
   const [loading,  setLoading]  = useState(false);
   const [lastGen,  setLastGen]  = useState(null);
@@ -53,16 +55,28 @@ Generate a weekly financial report in this EXACT JSON format (no markdown, no ba
 
       const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI_KEY },
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + GROQ_API_KEY },
         body: JSON.stringify({
-          model: "llama-3.1-8b-instant",
+          model: "openai/gpt-oss-20b",
           messages: [{ role: "user", content: prompt }],
           max_tokens: 1000, temperature: 0.7
         })
       });
+      if (!res.ok) {
+        const errorText = await res.text();
+        console.error("Groq error:", res.status, errorText);
+        throw new Error("Groq API error: " + res.status);
+      }
+
       const data = await res.json();
       const text = data.choices?.[0]?.message?.content || "";
-      const clean = text.replace(/```json|```/g,"").trim();
+
+      const clean = text.replace(/```json|```/g, "").trim();
+
+      if (!clean) {
+        throw new Error("Groq returned an empty response");
+      }
+
       const parsed = JSON.parse(clean);
       setReport(parsed);
       setLastGen(new Date().toLocaleTimeString());
@@ -89,7 +103,7 @@ Generate a weekly financial report in this EXACT JSON format (no markdown, no ba
             <div style={{width:42,height:42,borderRadius:12,background:"linear-gradient(135deg,#8b5cf6,#10b981)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,boxShadow:"0 4px 14px rgba(139,92,246,.4)"}}>📅</div>
             <div>
               <div style={{fontWeight:800,fontSize:18,color:"#e2e8f0"}}>AI Weekly Report</div>
-              <div style={{fontSize:11,color:"#6d5f9e",marginTop:2}}>Powered by Groq Llama AI · Personalised for you</div>
+              <div style={{fontSize:11,color:"#6d5f9e",marginTop:2}}>Powered by Groq AI · Personalised for you</div>
             </div>
           </div>
         </div>

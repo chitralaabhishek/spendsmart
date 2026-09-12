@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { useApp } from "../context/AppContext";
-import { CATS, fmt, fmtS, TT, AI_KEY } from "../utils/constants";
+import { CATS, fmt, fmtS, TT } from "../utils/constants";
+
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_KEY;
 import { Card, Empty } from "../components/UI";
 import WeeklyReport from "../components/WeeklyReport";
 import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -21,7 +23,7 @@ export default function Reports() {
   return (
     <div style={{display:"flex",flexDirection:"column",gap:18}}>
 
-      <WeeklyReport exps={exps} budget={budget} spent={spent} AI_KEY={AI_KEY}/>
+      <WeeklyReport exps={exps} budget={budget} spent={spent}/>
 
       <Card style={{padding:"26px 28px"}}>
         <div style={{fontWeight:800,fontSize:18,marginBottom:3,color:"#e2e8f0"}}>📊 Spending by Category</div>

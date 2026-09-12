@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { CATS, fmt, AI_KEY } from "../utils/constants";
+import { CATS, fmt } from "../utils/constants";
+
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_KEY;
 
 function FloatingAI({ exps, budget, sav }) {
   const [open,       setOpen]       = useState(false);
@@ -42,10 +44,10 @@ Rules: Be specific, use ₹, bullet points, emojis. Max 180 words. Reference the
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + AI_KEY,
+        "Authorization": "Bearer " + GROQ_API_KEY,
       },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [
           { role: "system", content: CTX },
           ...messages_arr
@@ -56,8 +58,15 @@ Rules: Be specific, use ₹, bullet points, emojis. Max 180 words. Reference the
     });
     if (!res.ok) {
       const err = await res.text();
-      console.error("Groq error:", res.status, err);
-      throw new Error("API error: " + res.status);
+
+      console.error("========== GROQ ERROR ==========");
+      console.error("Status:", res.status);
+      console.error("Response:", err);
+      console.error("Model:", "openai/gpt-oss-20b");
+      console.error("API key exists:", !!GROQ_API_KEY);
+      console.error("================================");
+
+      throw new Error("Groq API error: " + res.status + " - " + err);
     }
     const data = await res.json();
     if (data.error) throw new Error(data.error.message);

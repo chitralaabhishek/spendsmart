@@ -1,6 +1,8 @@
 import { useMemo, useState, useEffect } from "react";
 import { useApp } from "../context/AppContext";
-import { CATS, fmt, fmtS, TT, AI_KEY } from "../utils/constants";
+import { CATS, fmt, fmtS, TT } from "../utils/constants";
+
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_KEY;
 import { Card, Empty } from "../components/UI";
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
@@ -54,9 +56,12 @@ export default function Dashboard() {
         const topCat = CATS.map(c=>({name:c.name,amt:exps.filter(e=>e.category===c.name).reduce((s,e)=>s+Number(e.amount),0)})).sort((a,b)=>b.amt-a.amt)[0];
         const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
           method:"POST",
-          headers:{"Content-Type":"application/json","Authorization":"Bearer "+AI_KEY},
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + GROQ_API_KEY
+          },
           body:JSON.stringify({
-            model:"llama-3.1-8b-instant",
+            model: "openai/gpt-oss-20b",
             messages:[{role:"user",content:`Student budget data: Budget ₹${budget}, Spent ₹${spent}, ${exps.length} transactions, top category: ${topCat?.name} (₹${topCat?.amt}). Give ONE specific money-saving tip in max 15 words. Be direct and practical. No intro, just the tip.`}],
             max_tokens:40, temperature:0.7
           })
